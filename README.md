@@ -1,121 +1,26 @@
-# 🧪 LLM Playground
+# LLM 折腾记录
 
-> 大语言模型实验集合 - 探索 LLM 的各种可能性
+试各种大模型 API 的过程，主要是踩坑记录。
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI-GPT4-green.svg)](https://openai.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+不是教程，别当参考，很多代码跑不通的（正在修）。
 
-## 🎯 项目简介
+## 目前在搞的
 
-这是一个探索大语言模型能力的实验集合，包含各种有趣的用例和实用工具。
+- `chatbot/` - 用 API 做了个简单对话，主要在试不同模型的效果差异
+- `code_assistant/` - 让 LLM 帮忙写代码，试了下 prompt 怎么写效果好
+- `creative_writing/` - 试了下让 AI 写东西，效果参差不齐
 
-## 📦 实验项目
+## 环境
 
-### 1. **代码助手** (`code_assistant/`)
-- 代码生成和补全
-- 代码解释和注释
-- 代码重构建议
+Python 3.9+，依赖见 requirements.txt
 
-### 2. **创意写作** (`creative_writing/`)
-- 故事生成
-- 诗歌创作
-- 文章写作助手
+需要自己配 API key，复制 `.env.example` 改成 `.env`
 
-### 3. **问答系统** (`qa_system/`)
-- 基于文档的问答
-- 知识库构建
-- RAG (检索增强生成)
+## 一些感想
 
-### 4. **对话机器人** (`chatbot/`)
-- 角色扮演
-- 多轮对话
-- 上下文管理
+折腾下来发现 prompt 写法影响巨大，同一个模型不同 prompt 效果天差地别。
+还有就是 token 费用比想象中高，尤其是 GPT-4 级别的。
 
-### 5. **数据分析** (`data_analysis/`)
-- 自然语言查询数据
-- 报告生成
-- 洞察提取
+---
 
-### 6. **图像描述** (`image_caption/`)
-- 图像内容描述
-- OCR 文字识别
-- 图像问答
-
-## 🚀 快速开始
-
-```bash
-# 克隆仓库
-git clone https://github.com/HQTisAI/llm-playground.git
-cd llm-playground
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 配置 API Key
-cp .env.example .env
-# 编辑 .env 填入你的 OpenAI API Key
-```
-
-## 📚 使用示例
-
-### 代码生成
-
-```python
-from code_assistant import CodeGenerator
-
-generator = CodeGenerator()
-code = generator.generate("写一个Python快速排序算法")
-print(code)
-```
-
-### 创意写作
-
-```python
-from creative_writing import StoryGenerator
-
-generator = StoryGenerator()
-story = generator.generate(
-    genre="科幻",
-    theme="人工智能",
-    length="短篇"
-)
-print(story)
-```
-
-### 问答系统
-
-```python
-from qa_system import QASystem
-
-qa = QASystem()
-qa.add_document("Python是一种编程语言...")
-answer = qa.ask("什么是Python？")
-print(answer)
-```
-
-## 🎨 特色功能
-
-- ✨ **多样化用例** - 覆盖多种 LLM 应用场景
-- 🔌 **多模型支持** - OpenAI、Anthropic、本地模型
-- 📝 **详细文档** - 每个实验都有完整说明
-- 🧪 **可运行示例** - 即开即用的代码示例
-- 📊 **可视化展示** - 部分实验带有可视化界面
-
-## 📖 学习路径
-
-1. **入门级** - `chatbot/` 基础对话
-2. **进阶级** - `code_assistant/`, `creative_writing/`
-3. **高级** - `qa_system/`, `data_analysis/`
-
-## 🤝 贡献
-
-欢迎提交新的实验用例！
-
-## 📄 许可证
-
-MIT License
-
-## 🌟 Star History
-
-如果这个项目对你有帮助，请给它一个 Star ⭐
+*纯个人记录，不定期更新*
